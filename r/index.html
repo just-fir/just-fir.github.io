@@ -1,0 +1,180 @@
+<style>
+body {
+    background: #f3f8f9;
+    margin: 0;
+}
+
+header {
+    min-height: 10vh;
+    height: fit-content;
+    padding: min(1rem, 1vh);
+    margin-bottom: 1em;
+}
+
+.entries {
+    display: grid;
+    align-items: center;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-auto-rows: 1fr;
+    min-height: 80vh;
+}
+
+.entry {
+    text-decoration: none;
+    background-color: var(--color);
+    position: relative;
+    height: 100%;
+    width: 100%;
+    max-width: 100vw;
+    border-radius: min(25px, 5vw);
+    max-height: 90vh;
+}
+
+.entry > article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    min-height: 0;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.entry:before {
+    pointer-events: none;
+    content: '';
+    position: fixed;
+    z-index: -1;
+    width: 0vw;
+    height: 0vh;
+    display: block;
+    background-color: var(--color);
+    transition: .1s cubic-bezier(0.32, 0, 0.67, 0);
+    top: 50vw;
+    left: 50vh;
+}
+
+.entry:hover:before,
+.entry:focus-within:before{
+    transition: .1s cubic-bezier(0.33, 1, 0.68, 1);
+    width: 100vw;
+    height: 100vh;
+    top: 0vw;
+    left: 0vh;
+}
+.entry:focus-within {
+    outline-width: 20px;
+}
+
+.entry img {
+    height: 70%;
+    max-width: 100%;
+    transition: .3s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.entry .content {
+    height: 25%;
+    max-width: 100%;
+    transition: .3s cubic-bezier(0.33, 1, 0.68, 1);
+    color: black;
+    padding: .5rem;
+    box-sizing: border-box;
+    width: 90%;
+}
+
+.entry .content h2 {
+    text-decoration: 2px underline;
+    margin: .5em 0;
+    width: 100%;
+}
+
+.entry .content p {
+    margin: .2em 0;
+}
+
+.entry:hover img {
+    scale: 1.05;
+}
+
+header:not(:has(input[type="checkbox"]:checked)) + .entries .entry { display: block; }
+
+
+header:has(input#design[type="checkbox"]:checked) + .entries .entry:not(.design):not(:last-child) { display: none;}
+header:has(input#motion-design[type="checkbox"]:checked) + .entries .entry:not(.motion-design):not(:last-child) { display: none;}
+header:has(input#programming[type="checkbox"]:checked) + .entries .entry:not(.programming):not(:last-child) { display: none;}
+header:has(input#linux[type="checkbox"]:checked) + .entries .entry:not(.linux):not(:last-child) { display: none;}
+header:has(input#webdev[type="checkbox"]:checked) + .entries .entry:not(.webdev):not(:last-child) { display: none;}
+
+header:has(input#portuguese[type="checkbox"]:checked) + .entries .entry:not(.portuguese):not(:last-child) { display: none;}
+header:has(input#english[type="checkbox"]:checked) + .entries .entry:not(.english):not(:last-child) { display: none;}
+
+.entry.external h2::after {
+    content: " ↗";
+}
+
+.entry.external {
+    --content: attr(data-link, "unspecified location");
+    .content::after {
+        content: "External link to " var(--content);
+        font-size: .8em;
+        opacity: .6;
+        font-style: italic;
+    }
+}
+
+
+</style>
+
+<header>
+    <a href="../">🏠 Go back home</a>
+
+    <h1>🎲 fiR's Unnecessarily Long Title for a Random Assortment of Unspecific Thingmajigs and Doohickeys</h1>
+    <nav>
+        <input type="checkbox" id="design"><label for="design">Design</label>
+        <input type="checkbox" id="motion-design"><label for="motion-design">Motion Design</label>
+        <input type="checkbox" id="programming"><label for="programming">Programming</label>
+        &nbsp;&nbsp;&nbsp;
+        <input type="checkbox" id="linux"><label for="linux">Linux</label>
+        <input type="checkbox" id="webdev"><label for="webdev">Webdev</label>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <input type="checkbox" id="portuguese"><label for="portuguese">Portuguese</label>
+        <input type="checkbox" id="english"><label for="english">English</label>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <i> &leftarrow; Look ma', no javascript!</i>
+    </nav>
+</header>
+
+<main class="entries">
+    <a href="mosaico/" class="entry design motion-design portuguese" style="--color: #feb91f"><article>
+        <img src="./mosaico/thumbnail.png">
+        <div class="content">
+            <h2>Somos um mosaico</h2>
+            <p>Equally different, like pieces of an aperiodic mosaic.<br>Made for the contest "Igualmente Diferentes".</p>
+        </div>
+    </article></a>
+    <!-- YOU SHOULDN'T BE HERE!! LOOK AWAY!! THESE ARE SPOILERS!! -->
+    <!--a href="TODO" class="entry external programming portuguese" data-link="github.com" style="--color: #e5b9d1"><article>
+        <img src="./fabio/thumbnail.png">
+        <div class="content">
+            <h2>Fábio^2</h2>
+            <p>A small Discord bot for me & my friends written in Kotlin.</p>
+        </div>
+        </article></a-->
+    <a href="https://github.com/just-fir/dotfires" class="entry external programming linux english" data-link="github.com" style="--color: #89e051"><article>
+        <img src="./dotfires/thumbnail.png">
+        <div class="content">
+            <h2>Dotfires</h2>
+            <p>My personal dotfiles for my openSUSE distro</p>
+        </div>
+    </article></a>
+    <a href="https://github.com/just-fir/just-fir.github.io/" class="entry external programming webdev english portuguese" data-link="github.com" style="--color: #88bccd"><article>
+        <img src="./pages/thumbnail.png">
+        <div class="content">
+            <h2>just-fir.github.io</h2>
+            <p>The source code for this same, exact website.</p>
+        </div>
+    </article></a>
+    <article class="entry" style="display: flex; justify-content: center; align-items: center;">
+        <i>That's all for now!</i>
+    </article>
+</main>

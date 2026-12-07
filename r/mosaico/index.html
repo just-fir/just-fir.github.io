@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Somos um mosaico - fiR.</title>
+        <style>
+
+            :root {
+                --width: min(max(50vw,50rem), calc(100vw - 3em));
+            }
+
+            a { color: #4247c0; }
+            a:visited { color: #80398f; }
+            a:active { color: #982f49; }
+
+            nav.back {
+                height: 5rem;
+                position: fixed;
+                top: .5rem; left: 0;
+                background-color: #a5ccd9;
+                width: min(30rem, 60vw);
+                box-sizing: border-box;
+                padding: .5rem;
+                padding-left: 1.5rem;
+                border: 5px solid #121b22;
+                border-left: none;
+                font-family: sans-serif;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-around;
+                flex-wrap: wrap;
+                align-content: baseline;
+                transition: .3s cubic-bezier(0.33, 1, 0.68, 1) transform;
+                transition-delay: 1s;
+                transform: translateX(calc(-100% + 5rem));
+            }
+            nav.back:hover, nav.back:focus-within {
+                transition-delay: 0s;
+                transform: translateX(0%);
+            }
+            nav.back:after {
+                content: "";
+                height: 3.5rem;
+                width: 3.5rem;
+                display: block;
+                background-image: url("../../logo.png");
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+                position: absolute;
+                right: .5rem;
+            }
+            nav.back > a {
+                color: #4247c0;
+            }
+
+            body {
+                background-color: #feb91fff;
+                color: #171616ff;
+                font-family: 'Sora', sans-serif;
+                padding: 6rem 3rem;
+                width: var(--width);
+                box-sizing: border-box;
+            }
+            h1 {
+                font-weight: 600;
+                font-family: 'Josefin Sans', sans-serif;
+                font-size: xxx-large;
+                margin: .5rem 0rem;
+            }
+            h1 + p {
+                margin: .5rem 0rem;
+                padding-left: 2rem;
+                font-style: italic;
+                font-weight: 400;
+                font-size: 1.3em;
+            }
+
+            h2 {
+                margin-top: 3em;
+                font-family: 'Josefin Sans', sans-serif;
+                width: fit-content;
+            }
+
+            h2:after {
+                content: '';
+                display: block;
+                width: 30%;
+                border-bottom: 2px solid #171616ff;
+                margin-top: .2em;
+            }
+
+            video {
+                margin: 1rem;
+            }
+            p {
+                margin: 2rem 0rem;
+                line-height: 1.7;
+            }
+
+            .asterism {
+              border: none;
+              width: max(20vw, 20em);
+              height: 2px;
+              background: #171616ff;
+              margin-left: 0;
+              position: relative;
+              overflow: visible;
+              left: 50%;
+              transform: translateX(-50%);
+              margin: 3em 0;
+            }
+
+            .asterism::before {
+              content: "⁂";
+              position: absolute;
+              font-size: 2em;
+              color: #171616ff;
+              left: 50%;
+              top: 0;
+              transform: translate(-50%,-50%);
+              width: 1.5em;
+              height: 1em;
+              background: #feb91f;
+              align-content: center;
+              text-align: center;
+              line-height: 1;
+              user-select: all;
+            }
+
+            li { line-height: 2;}
+            li#fonte { list-style-type: './   ';} li#fonte:target {margin: 1em 0; font-size: 1.2em; font-style: italic;}
+            li.noai { list-style-type: ':]   '; }
+            li.cc0 { list-style-type: '(0)   '; }
+            figure {
+                margin-left: 0;
+                width: 100%;
+                & > *:first-child {
+                    width: 100%;
+                    margin: 0;
+                    box-shadow: 8px -8px 0px #feb91f, 12px -12px 0px #171616;
+                }
+                figcaption { width: 100%; font-size: .8em; font-style: italic; text-align: center; margin-top: .8em; }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="back">
+            <a href="../"> 🎲 Return to Random list</a>
+            <a href="../../"> 🏠 Go to Home</a>
+        </nav>
+        <h1>Somos um mosaico</h1>
+        <p>Igualmente diferentes, como peças de um mosaico aperiódico. Partindo da tesselação de Penrose, olha-se para a diferença como uma parte essencial de um todo.</p>
+        <figure>
+        <video
+          controls
+          src="./somosummosaico_compressed.mp4">
+              Não foi possível mostrar o vídeo.
+        </video>
+        <figcaption>Render final submetido para concurso. Altamente comprimido, para a <a href="#fonte">versão não comprimida</a> veja os ficheiros abaixo. Para a transcrição, veja a <a href="#transcription">secção de "Transcrição do Vídeo"</a>.</figcaption>
+        </figure>
+        <p><i>Este projeto foi desenvolvido no âmbito do concurso <b>Igualmente Diferentes</b> promovido pelo programa <b>INSPIRA</b> do <b>DEI FCTUC</b>.</i></p>
+        <p>"Somos um mosaico" é uma pequena obra composta de um curto vídeo que tenta representar visualmente a igualdade, com as suas diferenças.</p>
+
+        <h2>O Peculiar Mosaico Aperiódico</h2>
+        <p>Tirando quando me faz chumbar, a matemática é extremamente interessante e bela. Entre infinitos outros exemplos, existe a <a href="https://en.wikipedia.org/wiki/Penrose_tiling"><b>Tesselação de Penrose</b></a>. Quando sobre a forma de um mosaico, este revela-se ser <b>aperiódico</b>, o que brevemente significa que é impossível translacionar o <i>mosaico inteiro</i> de modo que seja igual ao mosaico na origem <i>(deve estar mal; por favor não me insultem matemáticos)</i>.</p>
+        <figure>
+            <img src="./p2.jpg">
+            <figcaption>O Mosaico de Penrose tipo P2, <a href="https://commons.wikimedia.org/wiki/File:Step7wPaper600DPI.png">PrzemekMajewski</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via a Wikimedia Commons (modificada para reduzir a dimensão)</figcaption>
+        </figure>
+        <p>Existem três tipos de tesselações de Penrose chamadas P1, P2 e P3 (criativo), todas com formas relacionadas com o pentágono e, por extensão, com o <a href="https://en.wikipedia.org/wiki/Golden_ratio">rácio de ouro</a>. Para este trabalho, escolheu-se o tipo P2, pois as formas foram consideradas mais “amigáveis” do que nos outros mosaicos.</p>
+        <figure>
+            <img src="./shapes.png">
+            <figcaption>As duas figuras, os 'kite's e os 'dart's, constituintes do Mosaico de Penrose P2, com 'googly eyes', no espírito deste projeto.</figcaption>
+        </figure>
+        <h2>Processo</h2>
+        <p>Aprendi sobre a existência deste concurso pela primeira vez através de um e-mail a 12 de novembro e, sabe-se lá como, surgiu-me esta ideia. Rapidamente rabisquei num papel e comecei a criar as criaturas com as duas figuras geométricas em vetorial, <a href="https://commons.wikimedia.org/wiki/File:Penrose_vertex_figures.svg">baseadas numa imagem presente na página de Wikipédia do mosaico</a>. Depois... durante duas semanas não pensei nisto. Finalmente, a 29 de novembro (no dia da entrega!), fiz o trabalho... MAS EIS QUE, às 00:05, 5 minutos após entregar, descubro que a data de entrega foi adiada para 2 de dezembro, por isso consigo refazer uma parte ou outra. <i>Isto é que é organizar o tempo!</i></p>
+        <p>A planificação inicial e slides estáticos foram feitas no programa <a href="https://inkscape.org/">Inkscape</a>, com a ajuda de diversos recursos online, nomeadamente formas provenientes da Wikimedia Commons. Utilizaram-se diversas fontes provenientes do <a href="https://fonts.google.com/">Google Fonts</a>, todas disponibilizadas sob a licença open-source 'OFL'.</p>
+        <p>Recorreu-se também à utilização do programa <i><a href="https://blender.org/">Blender</a></i>. No vídeo original produzido antes da primeira deadline, utilizou-se apenas para edição de vídeo. No entanto, na nova iteração utilizou-se também modelação 3D e cenas tridimensionais com elementos 2D, de modo a criar (a ilusão de) perspetiva.</p>
+        <figure>
+            <img src="./blender.jpg">
+            <figcaption>O 'viewport' do projeto dentro da plataforma Blender.</figcaption>
+        </figure>
+        <p>Especificando em algumas partes, o olho da primeira forma foi animado utilizando a ferramenta do "Grease Pencil" para desenhar, ao qual foi adicionado um compositor com um node de "Lens Distortion" para criar um efeito de distorção de uma câmara. Para o efeito do texto a se distorcer ligeiramente como papel amarfanhado ou plasticina, como visível no texto final de "igualmente diferentes.", utilizou-se um efeito fornecido pela biblioteca <a href="https://moportfolio.de/mp_comp/installation-of-mp_comp/"><i>MP_Comp</i></a> denominado "Turbulent Displace".</p>
+        <p>Finalmente, o programa <a href="https://www.audacityteam.org/audacity-4/">Audacity 4</a> foi brevemente utilizado para cortar e criar um "loop" para a música.</p>
+        <h2>Um Propósito algo Romantizado</h2>
+        <p>O maior objetivo desta identidade visual é permitir uma representação em que todos os indivíduos são diferentes, mas que ainda assim se possa olhar para cada um e dizer que são relacionados de algum modo. Isto permite a representação de qualquer pessoa com o seu critério com estas formas e cores arbitrárias (se bem que cada um irá dar um critério não arbitrário à sua escolha de cores ou formas).</p>
+        <p>Esta identidade não é suficiente para representar a igualdade ou a diversidade, muito menos para resolver os seus problemas. Se fosse tão fácil como "somos todos diferentes, mas devemos alcançar equidade", provavelmente já teríamos resolvido os problemas que nos atormentam há muito tempo, mas também se sabe que os seres humanos são excecionalmente teimosos.</p>
+        <p>A sua lógica é algo romantizada e também rapidamente se desmorona ao ser confrontada com pedantismo. Todos os conjuntos de formas aparecem mais que uma vez no mosaico (não são matematicamente únicos!), o mosaico inteiro em si é que é impossível translacionar de modo a se sobrepor de igual modo como se conseguiria com, por exemplo, um quadriculado. (Eu suponho que algum paralelo metafórico também se possa tirar daqui, mas não me cabe a mim o fazer...)</p>
+        <p>Ao fim ao cabo, isto não passa de tolice que permite às pessoas partilhar um ideal sobre a forma de umas criaturas 'silly'. O peso por detrás de tal ideal não é sentido, levando a menos tensões e argumentos. Circunstancialmente, a identidade é vagamente baseada num conceito matemático, mas também se não estivesse no vídeo, ninguém saberia.</p>
+        <hr class="asterism">
+        <p><i>Inicialmente existia aqui um parágrafo que discutia o meu ponto de vista sobre a igualdade no contexto da tecnologia. Apesar de ser pertinente, achei que fosse demasiado provocativo e político num artigo sobre a "abstração do peso da igualdade", por isso foi removido. Este parágrafo em si também e pertinente, pois indica que eu pensei em incluir o meu ponto de vista.</i></p>
+        <h2>Conclusão...?</h2>
+        <p><i>Ainda que seja a única parte do processo de que me orgulho em todo o processo criativo</i>, tenho orgulho desta ideia. Penso que possui um certo mérito que pode ser explorado mais a fundo caso o tempo permita. Se não eu, gostava que outra pessoa carregasse esta ideia. Preferia que a usasse com a mesma intenção e propósito, mas também se a informação é gratuita suponho que isso não me cabe a mim decidir.</p>
+        <hr class="asterism">
+        <h2 id="transcription">Transcrição do Vídeo</h2>
+        <i>Também disponível como um <a href="#fonte">ficheiro VTT de transcrição do vídeo</a>.</i>
+        <ul>
+            <li>Fala-se (e opina-se) bastante sobre a igualdade.</li>
+            <li>Se somos Todos diferentes... ...o que procuramos ao certo? O que é a igualdade? Será esta possível?</li>
+            <li>Tal como o Mosaico [de] Penrose, Ninguém se repete; Todos somos únicos</li>
+            <li>...mas pertencemos ao Mesmo Padrão: Sofremos; Sentimos; Sorrimos; Sonhamos; e somos...</li>
+            <li>igualmente diferentes.</li>
+            <li>[FIM DO VÍDEO]</li>
+            <li>Música: "Take Five" - The Dave Brubeck Quartet Time Out</li>
+            <li>Ferramentas: Blender; Inkscape; Audacity; GIMP</li>
+            <li>Agradecimentos: Equipa do programa INSPIRA DEI; Amigos e família que me aturam</li>
+            <li>[NOME; removido por privacidade, presente no ficheiro de transcrição]</li>
+            <li>IA ou ferramentas IA não foram utilizadas na produção desta obra</li>
+        </ul>
+
+        <hr class="asterism">
+        <ul>
+            <li id="fonte"><a href="https://drive.proton.me/urls/VVP5XZ7ZTM#NRc6qjLupr3K">Ficheiros Fonte (Proton Drive)</a></li>
+            <li class="noai">Inteligência Artificial e/ou ferramentas de IA não foram utilizadas durante a produção deste vídeo, texto e/ou qualquer material relacionado com esta identidade visual.</li>
+            <li class="cc0">Exceto se contradito por mim em algum local, este material está dedicado ao domínio público segundo a licença CC0.</li>
+        </ul>
+    </body>
+</html>
